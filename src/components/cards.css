@@ -1,0 +1,158 @@
+@layer components {
+  :where(.up-card) {
+    background: var(--up-card-bg, var(--up-surface));
+    color: var(--up-card-color, var(--up-text));
+    border: var(--up-border-width) solid var(--up-border);
+    border-radius: var(--up-card-radius, var(--up-radius));
+    box-shadow: var(--up-card-shadow, var(--up-shadow-md));
+    overflow-wrap: break-word;
+    container-type: inline-size;
+  }
+
+  :where(.up-card-header, .up-card-body, .up-card-footer) {
+    padding: var(--up-card-padding, var(--up-space-6));
+  }
+
+  :where(.up-card-header) {
+    border-block-end: var(--up-border-width) solid var(--up-border);
+  }
+
+  :where(.up-card-footer) {
+    border-block-start: var(--up-border-width) solid var(--up-border);
+  }
+
+  :where(.up-card-title) {
+    font-family: var(--up-font-display);
+    font-size: var(--up-text-xl);
+    font-weight: var(--up-weight-black);
+    line-height: var(--up-leading-tight);
+  }
+
+  :where(.up-card-description) {
+    color: var(--up-muted);
+    margin-block-start: var(--up-space-2);
+  }
+
+  :where(.up-card-media) {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: var(--up-card-media-ratio, 16 / 9);
+    object-fit: cover;
+    border-block-end: var(--up-border-width) solid var(--up-border);
+  }
+
+  :where(.up-card-flat) {
+    --up-card-shadow: none;
+  }
+
+  :where(.up-card-interactive) {
+    transition:
+      transform calc(var(--up-duration-fast) * var(--up-motion-speed)) var(--up-ease),
+      box-shadow calc(var(--up-duration-fast) * var(--up-motion-speed)) var(--up-ease);
+  }
+
+  :where(.up-card-interactive:hover) {
+    transform: translateY(-2px);
+    box-shadow: var(--up-shadow-lg);
+  }
+
+  :where(.up-stat) {
+    padding: var(--up-space-6);
+    display: grid;
+    gap: var(--up-space-2);
+  }
+
+  :where(.up-stat-label) {
+    font-size: var(--up-text-sm);
+    color: var(--up-muted);
+    font-weight: var(--up-weight-bold);
+  }
+
+  :where(.up-stat-value) {
+    font-size: var(--up-text-3xl);
+    font-weight: var(--up-weight-black);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(.up-stat-change) {
+    font-size: var(--up-text-sm);
+    color: var(--up-success-text);
+  }
+
+  :where(.up-pricing) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  :where(.up-pricing > .up-card-body) {
+    flex: 1;
+  }
+
+  :where(.up-price) {
+    font-size: var(--up-text-3xl);
+    font-weight: var(--up-weight-black);
+  }
+
+  :where(.up-price small) {
+    font-size: var(--up-text-md);
+    font-weight: var(--up-weight-normal);
+  }
+
+  :where(.up-pricing-featured) {
+    --up-card-shadow: var(--up-shadow-lg);
+
+    border-width: 4px;
+  }
+
+  :where(.up-testimonial) {
+    margin: 0;
+    padding: var(--up-space-6);
+  }
+
+  :where(.up-testimonial blockquote) {
+    margin: 0 0 var(--up-space-6);
+    font-size: var(--up-text-lg);
+  }
+
+  :where(.up-testimonial figcaption, .up-profile) {
+    display: flex;
+    align-items: center;
+    gap: var(--up-space-4);
+  }
+
+  :where(.up-feature) {
+    display: grid;
+    gap: var(--up-space-4);
+    padding: var(--up-space-6);
+  }
+
+  :where(.up-kanban-card) {
+    padding: var(--up-space-4);
+    cursor: default;
+  }
+
+  :where(.up-card.up-xs) {
+    --up-card-padding: var(--up-space-2);
+  }
+
+  :where(.up-card.up-sm) {
+    --up-card-padding: var(--up-space-4);
+  }
+
+  :where(.up-card.up-lg) {
+    --up-card-padding: var(--up-space-8);
+  }
+
+  :where(.up-card.up-xl) {
+    --up-card-padding: var(--up-space-10);
+  }
+
+  @container (max-width: 18rem) {
+    :where(.up-card-header, .up-card-body, .up-card-footer) {
+      padding: var(--up-space-4);
+    }
+  }
+}

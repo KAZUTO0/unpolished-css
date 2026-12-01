@@ -1,0 +1,27 @@
+@layer tokens {
+  :where([data-up-theme='contrast']) {
+    --up-bg: #fff;
+    --up-surface: #fff;
+    --up-surface-alt: #eee;
+    --up-text: #000;
+    --up-muted: #333;
+    --up-border: #000;
+    --up-primary: #ffea00;
+    --up-secondary: #8ee8ff;
+    --up-neutral: #eee;
+    --up-success: #93ff91;
+    --up-warning: #ffd37b;
+    --up-danger: #ffabab;
+    --up-info: #a8d8ff;
+    --up-on-accent: #000;
+    --up-danger-text: #840000;
+    --up-success-text: #004e00;
+    --up-link: #0037a4;
+    --up-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23171717' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+    --up-focus-color: #0000b3;
+    --up-shadow-color: #000;
+    --up-font: var(--up-font-sans);
+
+    color-scheme: light;
+  }
+}

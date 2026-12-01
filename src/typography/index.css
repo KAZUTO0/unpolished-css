@@ -1,0 +1,90 @@
+@layer base {
+  :where(.up-root h1, .up-root h2, .up-root h3, .up-root h4, .up-heading) {
+    font-family: var(--up-font-display);
+    font-weight: var(--up-weight-black);
+    line-height: var(--up-leading-tight);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.up-root h1, .up-h1) {
+    font-size: var(--up-text-4xl);
+    letter-spacing: -0.055em;
+  }
+
+  :where(.up-root h2, .up-h2) {
+    font-size: var(--up-text-3xl);
+    letter-spacing: -0.04em;
+  }
+
+  :where(.up-root h3, .up-h3) {
+    font-size: var(--up-text-2xl);
+    letter-spacing: -0.025em;
+  }
+
+  :where(.up-root h4, .up-h4) {
+    font-size: var(--up-text-xl);
+  }
+
+  :where(.up-display) {
+    font-family: var(--up-font-display);
+    font-size: var(--up-text-4xl);
+    font-weight: var(--up-weight-black);
+    line-height: 0.98;
+    letter-spacing: -0.06em;
+    text-wrap: balance;
+  }
+
+  :where(.up-lead) {
+    font-size: var(--up-text-lg);
+    max-inline-size: 60ch;
+  }
+
+  :where(.up-eyebrow) {
+    font-family: var(--up-font-mono);
+    font-size: var(--up-text-sm);
+    font-weight: var(--up-weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  :where(.up-prose) {
+    max-inline-size: 68ch;
+    overflow-wrap: break-word;
+  }
+
+  :where(.up-prose > * + *) {
+    margin-block-start: var(--up-space-4);
+  }
+
+  :where(.up-prose > :is(h2, h3, h4)) {
+    margin-block-start: var(--up-space-10);
+  }
+
+  :where(.up-prose blockquote, .up-blockquote) {
+    margin-inline: 0;
+    border-inline-start: 6px solid var(--up-border);
+    padding: var(--up-space-4) var(--up-space-6);
+    background: var(--up-surface-alt);
+    font-size: var(--up-text-lg);
+  }
+
+  :where(.up-link) {
+    color: var(--up-link);
+    font-weight: var(--up-weight-bold);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  :where(.up-link:hover) {
+    text-decoration-thickness: 3px;
+  }
+
+  :where(.up-code-inline) {
+    font-family: var(--up-font-mono);
+    font-size: 0.9em;
+    background: var(--up-surface-alt);
+    padding: 0.1em 0.3em;
+    border: 1px solid var(--up-border);
+  }
+}

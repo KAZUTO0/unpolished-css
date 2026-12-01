@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-up-theme="classic">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="An interactive startup template built with Unpolished CSS." />
+    <title>Common Ground — a place for good ideas</title>
+  </head>
+  <body class="up-root up-shell">
+    <a class="up-skip-link" href="#main">Skip to content</a>
+    <header class="up-navbar up-px-6">
+      <a class="up-brand" href="#main">COMMON GROUND</a>
+      <nav class="up-cluster" aria-label="Main navigation">
+        <a class="up-link" href="#how">How it works</a
+        ><a class="up-link" href="#calculator">Make room</a
+        ><a class="up-link" href="#join">Join in</a
+        ><a class="up-link" href="../../docs/index.html#examples">All templates</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="up-bg-orange up-py-12">
+        <div class="up-container up-split">
+          <div class="up-stack">
+            <span class="up-eyebrow">Good ideas need good company.</span>
+            <h1>More together.<br />Less alone.</h1>
+            <p class="up-lead">
+              A shared space for independent people to find collaborators, exchange skills and keep
+              moving.
+            </p>
+            <a class="up-btn up-btn-outline" href="#join">Explore the community</a>
+          </div>
+          <div class="up-card up-p-8 up-bg-paper up-shadow-xl">
+            <h2 class="up-display">YOUR IDEA<br />+ MY SKILL<br />= OUR NEXT<br />GOOD THING.</h2>
+            <p class="up-font-mono up-mt-6">A COMMUNITY CONCEPT / FRONTEND TEMPLATE</p>
+          </div>
+        </div>
+      </section>
+      <section id="how" class="up-container up-section up-stack">
+        <span class="up-eyebrow">A simple way to start</span>
+        <h2>Bring what you know.<br />Find what you need.</h2>
+        <div class="up-grid up-md-grid-3">
+          <article class="up-card up-bg-yellow">
+            <div class="up-card-body up-stack">
+              <h3>Make an introduction</h3>
+              <p>
+                Tell the community what you are working on and what a useful connection would look
+                like.
+              </p>
+            </div>
+          </article>
+          <article class="up-card up-bg-blue">
+            <div class="up-card-body up-stack">
+              <h3>Share a little time</h3>
+              <p>Offer a focused hour, a thoughtful review or a skill someone else is learning.</p>
+            </div>
+          </article>
+          <article class="up-card up-bg-green">
+            <div class="up-card-body up-stack">
+              <h3>Build something together</h3>
+              <p>
+                Turn a good conversation into a small, concrete next step. Keep the expectations
+                clear.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="calculator" class="up-container up-container-sm up-section up-stack">
+        <h2>A little time adds up.</h2>
+        <p>
+          If each person shared three hours a month, what could your group make possible? This
+          calculator is an illustration, not a productivity promise.
+        </p>
+        <label class="up-label" for="member-count"
+          >People in your group: <output id="member-value">12</output></label
+        ><input class="up-range" type="range" id="member-count" min="2" max="50" value="12" />
+        <div class="up-card up-stat">
+          <strong class="up-stat-value"><output id="hours-value">36</output></strong>
+          <p>shared hours each month</p>
+        </div>
+      </section>
+      <section id="join" class="up-container up-container-sm up-section">
+        <h2>Find your common ground.</h2>
+        <p class="up-mb-6">
+          Try the waitlist flow. This concept does not operate a real community or collect signups.
+        </p>
+        <form
+          class="up-stack"
+          data-local-form="Your email format is valid. This demo did not add you to a waitlist."
+        >
+          <label class="up-label" for="join-email">Email address</label
+          ><input
+            class="up-input"
+            id="join-email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          /><button class="up-btn up-btn-primary">Preview joining</button>
+          <p class="up-text-sm">Demo form. Nothing is sent to a server.</p>
+          <p role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="up-container up-py-8 up-cluster up-justify-between">
+      <strong>COMMON GROUND</strong>
+      <p>Built with Unpolished CSS. Sample content and local demo interactions.</p>
+      <a class="up-link" href="../../docs/index.html">Explore the framework</a>
+    </footer>
+    <p class="up-container up-p-4" role="status" id="example-status"></p>
+    <script type="module" src="../examples.js"></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+@layer base {
+  :where(.up-root) {
+    background: var(--up-bg);
+    color: var(--up-text);
+    font-family: var(--up-font);
+    font-size: var(--up-font-size);
+    line-height: var(--up-leading-normal);
+  }
+
+  :where([class^='up-'], [class*=' up-']) {
+    box-sizing: border-box;
+  }
+
+  :where(.up-root a) {
+    color: var(--up-link);
+    text-underline-offset: 0.2em;
+  }
+
+  :where(.up-root a:hover) {
+    text-decoration-thickness: 2px;
+  }
+
+  :where(.up-root hr, .up-divider) {
+    inline-size: 100%;
+    border: 0;
+    border-block-start: var(--up-border-width) solid var(--up-border);
+    margin-block: var(--up-space-6);
+  }
+
+  :where(.up-divider-vertical) {
+    inline-size: 0;
+    align-self: stretch;
+    border-block-start: 0;
+    border-inline-start: var(--up-border-width) solid var(--up-border);
+    margin: 0 var(--up-space-4);
+  }
+
+  :where(.up-root code, .up-root kbd, .up-root pre) {
+    font-family: var(--up-font-mono);
+  }
+
+  :where(.up-root kbd, .up-kbd) {
+    padding: 0.125em 0.35em;
+    border: 1px solid var(--up-border);
+    border-block-end-width: 3px;
+    border-radius: var(--up-radius-sm);
+    background: var(--up-surface);
+    font-size: 0.85em;
+  }
+
+  :where(.up-root mark) {
+    background: var(--up-primary);
+    color: var(--up-on-accent);
+    padding-inline: 0.15em;
+  }
+
+  :where(.up-root) ::selection {
+    color: var(--up-on-accent);
+    background: var(--up-primary);
+  }
+
+  :where(.up-root [hidden], [class^='up-'][hidden], [class*=' up-'][hidden]) {
+    display: none;
+  }
+}

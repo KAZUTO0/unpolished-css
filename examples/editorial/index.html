@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-up-theme="classic">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="An interactive editorial template built with Unpolished CSS."
+    />
+    <title>The Offset — a journal of useful ideas</title>
+  </head>
+  <body class="up-root up-shell">
+    <a class="up-skip-link" href="#main">Skip to content</a>
+    <header class="up-navbar up-px-6">
+      <a class="up-brand" href="#main">THE OFFSET</a>
+      <nav class="up-cluster" aria-label="Main navigation">
+        <a class="up-link" href="#stories">Stories</a
+        ><a class="up-link" href="#letter">The letter</a
+        ><a class="up-link" href="../../docs/index.html#examples">All templates</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <header class="up-container up-section up-stack">
+        <span class="up-eyebrow">An independent journal / Fictional publication</span>
+        <h1>Pay attention.<br />There’s more here.</h1>
+        <p class="up-lead">Notes on making, noticing and taking the long way to a better idea.</p>
+        <hr class="up-divider" />
+      </header>
+      <section id="stories" class="up-container up-stack">
+        <div class="up-cluster">
+          <label class="up-label" for="story-search">Search stories</label
+          ><input class="up-input" id="story-search" type="search" data-filter-items /><label
+            class="up-label"
+            for="story-category"
+            >Topic</label
+          ><select id="story-category" class="up-select" data-category>
+            <option value="all">All topics</option>
+            <option value="design">Design</option>
+            <option value="culture">Culture</option>
+            <option value="practice">Practice</option>
+          </select>
+        </div>
+        <p id="filter-status" role="status">3 results</p>
+        <div class="up-grid up-md-grid-3">
+          <article class="up-card" data-filter-item data-category="practice">
+            <div
+              class="up-p-8 up-center"
+              style="background: #ffde59; color: #171717; min-height: 10rem"
+            >
+              <span class="up-display" aria-hidden="true">…</span>
+            </div>
+            <div class="up-card-body up-stack">
+              <span class="up-eyebrow">practice / 3 minute sample</span>
+              <h2 class="up-h3">The case for making slowly</h2>
+              <p>Good work often looks quiet from the outside.</p>
+              <details class="up-accordion">
+                <summary>Read the essay</summary>
+                <p>
+                  Speed helps us begin. Attention helps us finish. A slower practice makes room to
+                  notice the detail that changes the whole thing. The useful question is not always
+                  how quickly we can make it, but whether we understand what it needs to become.
+                </p>
+              </details>
+              <button class="up-btn up-btn-ghost" aria-pressed="false" data-save-article="slow">
+                Save article
+              </button>
+            </div>
+          </article>
+          <article class="up-card" data-filter-item data-category="design">
+            <div
+              class="up-p-8 up-center"
+              style="background: #c4a1ff; color: #171717; min-height: 10rem"
+            >
+              <span class="up-display" aria-hidden="true">✳</span>
+            </div>
+            <div class="up-card-body up-stack">
+              <span class="up-eyebrow">design / 3 minute sample</span>
+              <h2 class="up-h3">In praise of rough edges</h2>
+              <p>Personality lives in the choices we can still see.</p>
+              <details class="up-accordion">
+                <summary>Read the essay</summary>
+                <p>
+                  A clear structure does not require a uniform surface. The details we choose to
+                  keep visible can make an interface feel direct and human. Strong hierarchy and
+                  readable text create the space for an expressive shape or an unexpected color.
+                </p>
+              </details>
+              <button class="up-btn up-btn-ghost" aria-pressed="false" data-save-article="edges">
+                Save article
+              </button>
+            </div>
+          </article>
+          <article class="up-card" data-filter-item data-category="culture">
+            <div
+              class="up-p-8 up-center"
+              style="background: #b8f5a2; color: #171717; min-height: 10rem"
+            >
+              <span class="up-display" aria-hidden="true">+</span>
+            </div>
+            <div class="up-card-body up-stack">
+              <span class="up-eyebrow">culture / 3 minute sample</span>
+              <h2 class="up-h3">A smaller kind of ambition</h2>
+              <p>What if enough was a design constraint?</p>
+              <details class="up-accordion">
+                <summary>Read the essay</summary>
+                <p>
+                  A small project can be complete without pretending to solve everything. Choosing a
+                  narrow purpose makes it easier to listen, maintain and improve. The ambition lives
+                  in the quality of attention, not the size of the roadmap.
+                </p>
+              </details>
+              <button class="up-btn up-btn-ghost" aria-pressed="false" data-save-article="small">
+                Save article
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="letter" class="up-container up-container-sm up-section">
+        <span class="up-eyebrow">A little perspective in your inbox</span>
+        <h2>The occasional letter.</h2>
+        <p class="up-mb-6">
+          A sample newsletter signup, with no real subscription service attached.
+        </p>
+        <form
+          class="up-stack"
+          data-local-form="Subscription preview complete. No email was sent and no subscription was created."
+        >
+          <label class="up-label" for="letter-email">Email address</label
+          ><input
+            class="up-input"
+            id="letter-email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          /><button class="up-btn up-btn-primary">Preview subscription</button>
+          <p class="up-text-sm">Demo form. Nothing is sent to a server.</p>
+          <p role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="up-container up-py-8 up-cluster up-justify-between">
+      <strong>THE OFFSET</strong>
+      <p>Built with Unpolished CSS. Sample content and local demo interactions.</p>
+      <a class="up-link" href="../../docs/index.html">Explore the framework</a>
+    </footer>
+    <p class="up-container up-p-4" role="status" id="example-status"></p>
+    <script type="module" src="../examples.js"></script>
+  </body>
+</html>

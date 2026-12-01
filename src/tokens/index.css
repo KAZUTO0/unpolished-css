@@ -1,0 +1,134 @@
+@layer tokens {
+  :where(:root) {
+    /* Primitives: immutable palette and scales. */
+    --up-ink: #171717;
+    --up-paper: #fffdf5;
+    --up-white: #fff;
+    --up-yellow: #ffde59;
+    --up-pink: #ff90b3;
+    --up-blue: #82b7ff;
+    --up-green: #b8f5a2;
+    --up-orange: #ff914d;
+    --up-purple: #c4a1ff;
+    --up-red: #ff6b6b;
+    --up-gray: #d9d9d9;
+    --up-space-unit: 0.25rem;
+    --up-space-0: 0;
+    --up-space-1: calc(var(--up-space-unit) * 1);
+    --up-space-2: calc(var(--up-space-unit) * 2);
+    --up-space-3: calc(var(--up-space-unit) * 3);
+    --up-space-4: calc(var(--up-space-unit) * 4);
+    --up-space-5: calc(var(--up-space-unit) * 5);
+    --up-space-6: calc(var(--up-space-unit) * 6);
+    --up-space-8: calc(var(--up-space-unit) * 8);
+    --up-space-10: calc(var(--up-space-unit) * 10);
+    --up-space-12: calc(var(--up-space-unit) * 12);
+    --up-space-16: calc(var(--up-space-unit) * 16);
+    --up-space-20: calc(var(--up-space-unit) * 20);
+    --up-space-24: calc(var(--up-space-unit) * 24);
+    --up-font-sans: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --up-font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', consolas, monospace;
+    --up-font-display: 'Archivo Black', var(--up-font-sans);
+    --up-weight-normal: 400;
+    --up-weight-medium: 500;
+    --up-weight-bold: 700;
+    --up-weight-black: 900;
+    --up-text-xs: 0.75rem;
+    --up-text-sm: 0.875rem;
+    --up-text-md: 1rem;
+    --up-text-lg: 1.125rem;
+    --up-text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    --up-text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    --up-text-3xl: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+    --up-text-4xl: clamp(2.5rem, 1.5rem + 5vw, 5.5rem);
+    --up-leading-tight: 1.1;
+    --up-leading-normal: 1.6;
+    --up-leading-loose: 1.85;
+    --up-radius-none: 0;
+    --up-radius-sm: 0.25rem;
+    --up-radius-md: 0.5rem;
+    --up-radius-lg: 1rem;
+    --up-radius-full: 9999px;
+    --up-border-thin: 1px;
+    --up-border-medium: 2px;
+    --up-border-thick: 3px;
+
+    /* Breakpoints document the media-query contract; custom properties cannot be used in media conditions. */
+    --up-breakpoint-sm: 40rem;
+    --up-breakpoint-md: 48rem;
+    --up-breakpoint-lg: 64rem;
+    --up-breakpoint-xl: 80rem;
+    --up-duration-fast: 100ms;
+    --up-duration-normal: 180ms;
+    --up-duration-slow: 320ms;
+    --up-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --up-opacity-disabled: 0.55;
+    --up-opacity-subtle: 0.75;
+    --up-z-base: 0;
+    --up-z-sticky: 20;
+    --up-z-menu: 40;
+    --up-z-overlay: 60;
+    --up-z-toast: 80;
+    --up-z-tooltip: 100;
+
+    /* Semantic roles, inherited and replaceable without a build step. */
+    --up-bg: var(--up-paper);
+    --up-surface: var(--up-white);
+    --up-surface-alt: #f0eee7;
+    --up-text: var(--up-ink);
+    --up-muted: #55534e;
+    --up-border: var(--up-ink);
+    --up-primary: var(--up-yellow);
+    --up-secondary: var(--up-pink);
+    --up-neutral: var(--up-gray);
+    --up-success: var(--up-green);
+    --up-warning: var(--up-orange);
+    --up-danger: var(--up-red);
+    --up-info: var(--up-blue);
+    --up-on-accent: var(--up-ink);
+    --up-danger-text: #a01919;
+    --up-success-text: #205c28;
+    --up-link: #193fa0;
+    --up-font: var(--up-font-sans);
+    --up-font-size: 1rem;
+    --up-border-width: 3px;
+    --up-radius: 0;
+    --up-shadow-color: var(--up-ink);
+    --up-shadow-offset: 4px;
+    --up-shadow-none: none;
+    --up-shadow-xs: 1px 1px 0 var(--up-shadow-color);
+    --up-shadow-sm: 2px 2px 0 var(--up-shadow-color);
+    --up-shadow-md: var(--up-shadow-offset) var(--up-shadow-offset) 0 var(--up-shadow-color);
+    --up-shadow-lg: 6px 6px 0 var(--up-shadow-color);
+    --up-shadow-xl: 10px 10px 0 var(--up-shadow-color);
+    --up-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23171717' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+    --up-focus-color: #005fcc;
+    --up-focus-width: 3px;
+    --up-focus-offset: 3px;
+    --up-container-width: 76rem;
+    --up-motion-speed: 1;
+
+    color-scheme: light;
+  }
+
+  /* Re-evaluate derived aliases at every theme boundary so nested editors can customize scales. */
+  :where(:root, .up-root, [data-up-theme]) {
+    --up-space-1: calc(var(--up-space-unit) * 1);
+    --up-space-2: calc(var(--up-space-unit) * 2);
+    --up-space-3: calc(var(--up-space-unit) * 3);
+    --up-space-4: calc(var(--up-space-unit) * 4);
+    --up-space-5: calc(var(--up-space-unit) * 5);
+    --up-space-6: calc(var(--up-space-unit) * 6);
+    --up-space-8: calc(var(--up-space-unit) * 8);
+    --up-space-10: calc(var(--up-space-unit) * 10);
+    --up-space-12: calc(var(--up-space-unit) * 12);
+    --up-space-16: calc(var(--up-space-unit) * 16);
+    --up-space-20: calc(var(--up-space-unit) * 20);
+    --up-space-24: calc(var(--up-space-unit) * 24);
+    --up-shadow-xs: 1px 1px 0 var(--up-shadow-color);
+    --up-shadow-sm: 2px 2px 0 var(--up-shadow-color);
+    --up-shadow-md: var(--up-shadow-offset) var(--up-shadow-offset) 0 var(--up-shadow-color);
+    --up-shadow-lg: 6px 6px 0 var(--up-shadow-color);
+    --up-shadow-xl: 10px 10px 0 var(--up-shadow-color);
+  }
+}

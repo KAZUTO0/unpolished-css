@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-up-theme="classic">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="An interactive storefront template built with Unpolished CSS."
+    />
+    <title>Odd Objects — everyday things</title>
+  </head>
+  <body class="up-root up-shell">
+    <a class="up-skip-link" href="#main">Skip to content</a>
+    <header class="up-navbar up-px-6">
+      <a class="up-brand" href="#main">ODD OBJECTS</a>
+      <nav class="up-cluster" aria-label="Main navigation">
+        <a class="up-link" href="#shop">Shop</a
+        ><a class="up-link" href="#story">Our point of view</a
+        ><a class="up-link" href="../../docs/index.html#examples">All templates</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="up-bg-pink up-py-12">
+        <div class="up-container">
+          <span class="up-eyebrow">Useful things with a little attitude.</span>
+          <h1>Ordinary days.<br />Odd objects.</h1>
+          <p class="up-lead">
+            A small collection for the desk, the kitchen and the spaces in between.
+          </p>
+        </div>
+      </section>
+      <section id="shop" class="up-container up-section up-stack">
+        <div class="up-cluster up-justify-between">
+          <div class="up-cluster">
+            <label class="up-label" for="product-search">Find an object</label
+            ><input class="up-input" id="product-search" type="search" data-filter-items /><label
+              class="up-label"
+              for="product-category"
+              >Category</label
+            ><select class="up-select" id="product-category" data-category>
+              <option value="all">Everything</option>
+              <option value="desk">Desk</option>
+              <option value="home">Home</option>
+            </select>
+          </div>
+          <button class="up-btn up-btn-primary" data-up-open="cart-dialog">
+            Cart (<span id="cart-count">0</span>)
+          </button>
+        </div>
+        <p id="filter-status" role="status">4 results</p>
+        <div class="up-grid up-md-grid-2 up-lg-grid-4">
+          <article class="up-card" data-filter-item data-category="desk">
+            <svg
+              viewBox="0 0 300 240"
+              role="img"
+              aria-label="Illustration of notebook"
+              style="width: 100%; background: #c4a1ff"
+            >
+              <rect
+                x="84"
+                y="35"
+                width="136"
+                height="170"
+                fill="#fffdf5"
+                stroke="#171717"
+                stroke-width="5"
+              />
+              <path
+                d="M105 35V205M120 70H200M120 95H200M120 120H200M120 145H200"
+                stroke="#171717"
+                stroke-width="2"
+              />
+            </svg>
+            <div class="up-card-body up-stack">
+              <h2 class="up-h3">Grid notebook</h2>
+              <p>Ideas look better on paper. 160 pages, lay-flat binding.</p>
+              <strong>$18 USD</strong
+              ><button class="up-btn up-btn-outline" data-add-product="notebook">
+                Add grid notebook
+              </button>
+            </div>
+          </article>
+          <article class="up-card" data-filter-item data-category="desk">
+            <svg
+              viewBox="0 0 300 240"
+              role="img"
+              aria-label="Illustration of lamp"
+              style="width: 100%; background: #ffde59"
+            >
+              <path
+                d="M90 100L125 40H175L210 100Z"
+                fill="#ff914d"
+                stroke="#171717"
+                stroke-width="5"
+              />
+              <path d="M150 100V190M100 195H200" stroke="#171717" stroke-width="8" />
+            </svg>
+            <div class="up-card-body up-stack">
+              <h2 class="up-h3">Block desk lamp</h2>
+              <p>A bright idea with a geometric footprint.</p>
+              <strong>$68 USD</strong
+              ><button class="up-btn up-btn-outline" data-add-product="lamp">
+                Add block desk lamp
+              </button>
+            </div>
+          </article>
+          <article class="up-card" data-filter-item data-category="home">
+            <svg
+              viewBox="0 0 300 240"
+              role="img"
+              aria-label="Illustration of mug"
+              style="width: 100%; background: #ff90b3"
+            >
+              <path
+                d="M80 65H200V175Q200 195 180 195H100Q80 195 80 175Z"
+                fill="#82b7ff"
+                stroke="#171717"
+                stroke-width="5"
+              />
+              <path
+                d="M200 85H220Q245 130 220 155H200"
+                fill="none"
+                stroke="#171717"
+                stroke-width="8"
+              />
+            </svg>
+            <div class="up-card-body up-stack">
+              <h2 class="up-h3">Everyday mug</h2>
+              <p>A generous handle for your daily ritual.</p>
+              <strong>$24 USD</strong
+              ><button class="up-btn up-btn-outline" data-add-product="mug">
+                Add everyday mug
+              </button>
+            </div>
+          </article>
+          <article class="up-card" data-filter-item data-category="home">
+            <svg
+              viewBox="0 0 300 240"
+              role="img"
+              aria-label="Illustration of tray"
+              style="width: 100%; background: #82b7ff"
+            >
+              <path d="M55 80H245L220 180H80Z" fill="#b8f5a2" stroke="#171717" stroke-width="5" />
+              <path d="M55 80L85 125H215L245 80" fill="none" stroke="#171717" stroke-width="4" />
+            </svg>
+            <div class="up-card-body up-stack">
+              <h2 class="up-h3">Catch-all tray</h2>
+              <p>A designated home for the things without one.</p>
+              <strong>$32 USD</strong
+              ><button class="up-btn up-btn-outline" data-add-product="tray">
+                Add catch-all tray
+              </button>
+            </div>
+          </article>
+        </div>
+        <p class="up-text-sm">
+          Fictional products and prices. The cart is stored in this browser. No payments or orders
+          are processed.
+        </p>
+      </section>
+      <section id="story" class="up-container up-section up-split">
+        <h2>A good object<br />earns its place.</h2>
+        <div class="up-stack">
+          <p>
+            Odd Objects is a sample storefront for thoughtfully chosen essentials. The template
+            pairs clear product information with illustrations that carry the brand's personality.
+          </p>
+          <details class="up-accordion">
+            <summary>Shipping & returns in a real store</summary>
+            <p>
+              Replace this sample policy with verified delivery areas, timelines and return terms
+              before accepting orders. This demo does not sell or ship products.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <dialog class="up-dialog up-drawer" id="cart-dialog" aria-labelledby="cart-heading">
+      <div class="up-dialog-header">
+        <h2 id="cart-heading">Your objects.</h2>
+        <button class="up-btn up-btn-ghost" data-up-close aria-label="Close cart">×</button>
+      </div>
+      <ul class="up-list up-stack" id="cart-items"></ul>
+      <p class="up-text-xl up-my-6">Total: <strong id="cart-total">$0</strong></p>
+      <button class="up-btn up-btn-primary" data-export-order>Export demo order</button>
+      <p class="up-mt-4">
+        This exports a JSON summary. It does not place an order or charge a card.
+      </p>
+    </dialog>
+    <footer class="up-container up-py-8 up-cluster up-justify-between">
+      <strong>ODD OBJECTS</strong>
+      <p>Built with Unpolished CSS. Sample content and local demo interactions.</p>
+      <a class="up-link" href="../../docs/index.html">Explore the framework</a>
+    </footer>
+    <p class="up-container up-p-4" role="status" id="example-status"></p>
+    <script type="module" src="../examples.js"></script>
+  </body>
+</html>

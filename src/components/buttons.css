@@ -1,0 +1,184 @@
+@layer components {
+  :where(.up-btn) {
+    --up-btn-bg: var(--up-primary);
+    --up-btn-color: var(--up-on-accent);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--up-space-2);
+    min-block-size: 44px;
+    padding: var(--up-space-2) var(--up-space-5);
+    border: var(--up-btn-border-width, var(--up-border-width)) solid var(--up-border);
+    border-radius: var(--up-btn-radius, var(--up-radius));
+    background: var(--up-btn-bg);
+    color: var(--up-btn-color);
+    box-shadow: var(--up-btn-shadow, var(--up-shadow-md));
+    font: inherit;
+    font-weight: var(--up-weight-bold);
+    line-height: 1.3;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    vertical-align: middle;
+    transition:
+      transform calc(var(--up-duration-fast) * var(--up-motion-speed)) var(--up-ease),
+      box-shadow calc(var(--up-duration-fast) * var(--up-motion-speed)) var(--up-ease);
+  }
+
+  :where(.up-btn-primary) {
+    --up-btn-bg: var(--up-primary);
+  }
+
+  :where(.up-btn-secondary) {
+    --up-btn-bg: var(--up-secondary);
+  }
+
+  :where(.up-btn-neutral) {
+    --up-btn-bg: var(--up-neutral);
+  }
+
+  :where(.up-btn-success) {
+    --up-btn-bg: var(--up-success);
+  }
+
+  :where(.up-btn-warning) {
+    --up-btn-bg: var(--up-warning);
+  }
+
+  :where(.up-btn-danger) {
+    --up-btn-bg: var(--up-danger);
+  }
+
+  :where(.up-btn-info, .up-btn-information) {
+    --up-btn-bg: var(--up-info);
+  }
+
+  :where(.up-btn-outline) {
+    --up-btn-bg: var(--up-surface);
+    --up-btn-color: var(--up-text);
+  }
+
+  :where(.up-btn-ghost) {
+    --up-btn-bg: transparent;
+    --up-btn-color: var(--up-text);
+    --up-btn-shadow: none;
+
+    border-color: transparent;
+  }
+
+  :where(.up-btn:not(:disabled, [aria-disabled='true'], [aria-busy='true']):hover) {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--up-shadow-lg);
+  }
+
+  :where(.up-btn:not(:disabled, [aria-disabled='true'], [aria-busy='true']):active) {
+    transform: translate(var(--up-shadow-offset), var(--up-shadow-offset));
+    box-shadow: none;
+  }
+
+  :where(.up-btn-ghost:not(:disabled, [aria-disabled='true']):hover) {
+    background: var(--up-surface-alt);
+    box-shadow: none;
+    transform: none;
+  }
+
+  :where(.up-btn:disabled, .up-btn[aria-disabled='true']) {
+    opacity: var(--up-opacity-disabled);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  :where(.up-btn[aria-pressed='true'], .up-btn[aria-selected='true']) {
+    outline: 2px solid currentcolor;
+    outline-offset: -6px;
+    box-shadow: none;
+  }
+
+  :where(.up-btn[aria-busy='true'], .up-btn-loading) {
+    cursor: progress;
+  }
+
+  :where(.up-btn[aria-busy='true'])::after,
+  :where(.up-btn-loading)::after {
+    content: '';
+    inline-size: 1em;
+    block-size: 1em;
+    border: 2px solid currentcolor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: up-spin 0.8s linear infinite;
+  }
+
+  :where(.up-btn-xs, .up-btn.up-xs) {
+    min-block-size: 32px;
+    padding: var(--up-space-1) var(--up-space-2);
+    font-size: var(--up-text-sm);
+  }
+
+  :where(.up-btn-sm, .up-btn.up-sm) {
+    min-block-size: 36px;
+    padding: var(--up-space-2) var(--up-space-3);
+    font-size: var(--up-text-sm);
+  }
+
+  :where(.up-btn-md, .up-btn.up-md) {
+    min-block-size: 44px;
+  }
+
+  :where(.up-btn-lg, .up-btn.up-lg) {
+    min-block-size: 52px;
+    padding: var(--up-space-3) var(--up-space-6);
+    font-size: var(--up-text-lg);
+  }
+
+  :where(.up-btn-xl, .up-btn.up-xl) {
+    min-block-size: 60px;
+    padding: var(--up-space-4) var(--up-space-8);
+    font-size: var(--up-text-xl);
+  }
+
+  :where(.up-icon-btn) {
+    aspect-ratio: 1;
+    padding-inline: var(--up-space-3);
+  }
+
+  :where(.up-icon) {
+    display: inline-block;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex-shrink: 0;
+    vertical-align: -0.2em;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+  }
+
+  :where(.up-btn-group) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--up-space-1);
+  }
+
+  :where(.up-btn-group > .up-btn) {
+    --up-btn-shadow: none;
+  }
+
+  :where(.up-btn-block) {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  @media (pointer: coarse) {
+    :where(.up-btn-xs, .up-btn-sm, .up-btn.up-xs, .up-btn.up-sm) {
+      min-block-size: 44px;
+    }
+  }
+
+  @keyframes up-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

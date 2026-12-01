@@ -1,0 +1,27 @@
+@layer tokens {
+  :where([data-up-theme='terminal']) {
+    --up-bg: #07130b;
+    --up-surface: #0d2113;
+    --up-surface-alt: #17371f;
+    --up-text: #b8f5a2;
+    --up-muted: #8ccf87;
+    --up-border: #b8f5a2;
+    --up-primary: #b8f5a2;
+    --up-secondary: #a0e8cc;
+    --up-neutral: #b7d1b0;
+    --up-success: #b8f5a2;
+    --up-warning: #ffde59;
+    --up-danger: #faa;
+    --up-info: #a3d6ff;
+    --up-on-accent: #07130b;
+    --up-danger-text: #faa;
+    --up-success-text: #b8f5a2;
+    --up-link: #b8e2ff;
+    --up-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23faf8f0' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+    --up-focus-color: #ffde59;
+    --up-shadow-color: #000;
+    --up-font: var(--up-font-mono);
+
+    color-scheme: dark;
+  }
+}

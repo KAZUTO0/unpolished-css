@@ -1,0 +1,42 @@
+@layer reset {
+  :where(.up-root),
+  :where(.up-root *),
+  :where(.up-root *)::before,
+  :where(.up-root *)::after {
+    box-sizing: border-box;
+  }
+
+  :where(.up-root) {
+    margin: 0;
+    text-size-adjust: 100%;
+  }
+
+  :where(
+    .up-root h1,
+    .up-root h2,
+    .up-root h3,
+    .up-root h4,
+    .up-root p,
+    .up-root figure,
+    .up-root blockquote
+  ) {
+    margin: 0;
+  }
+
+  :where(.up-root button, .up-root input, .up-root textarea, .up-root select) {
+    font: inherit;
+  }
+
+  :where(.up-root img, .up-root svg, .up-root video) {
+    max-inline-size: 100%;
+  }
+
+  :where(.up-root img, .up-root video) {
+    display: block;
+    block-size: auto;
+  }
+
+  :where(.up-root button, .up-root select) {
+    text-transform: none;
+  }
+}

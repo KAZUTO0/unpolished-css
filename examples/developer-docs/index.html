@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-up-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="An interactive developer-docs template built with Unpolished CSS."
+    />
+    <title>Relay — API documentation template</title>
+  </head>
+  <body class="up-root up-shell">
+    <a class="up-skip-link" href="#main">Skip to content</a>
+    <header class="up-navbar up-px-6">
+      <a class="up-brand" href="#main">RELAY / DOCS</a>
+      <nav class="up-cluster" aria-label="Main navigation">
+        <a class="up-link" href="#quickstart">Quickstart</a
+        ><a class="up-link" href="#events">Events</a><a class="up-link" href="#errors">Errors</a
+        ><a class="up-link" href="../../docs/index.html#examples">All templates</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1" class="up-container up-section up-sidebar-layout">
+      <aside class="up-stack">
+        <label class="up-label" for="reference-search">Search this reference</label
+        ><input id="reference-search" class="up-input" type="search" data-filter-items />
+        <nav class="up-stack" aria-label="Reference sections">
+          <a class="up-link" href="#quickstart">Quickstart</a
+          ><a class="up-link" href="#events">Events</a
+          ><a class="up-link" href="#errors">Error handling</a>
+        </nav>
+        <p id="filter-status" role="status">3 sections</p>
+        <label class="up-label" for="reference-theme">Theme</label
+        ><select id="reference-theme" class="up-select" data-theme>
+          <option value="dark">Dark</option>
+          <option value="classic">Light</option>
+          <option value="terminal">Terminal</option>
+        </select>
+      </aside>
+      <article class="up-stack">
+        <span class="up-eyebrow">Fictional API / Documentation template</span>
+        <h1 class="up-h2">Build a better connection.</h1>
+        <p class="up-lead">
+          An example developer reference for an event-delivery API. Every response here is
+          illustrative.
+        </p>
+        <section id="quickstart" class="up-prose" data-filter-item>
+          <h2>Start with one event.</h2>
+          <p>
+            In a real integration, your server would authenticate a request and submit an event.
+            Keep secrets on your server, validate input and design retries to be safe.
+          </p>
+          <div class="up-code">
+            <pre id="request-code"><code>POST /v1/events
+Content-Type: application/json
+
+{
+  "type": "project.created",
+  "data": { "id": "project_example" }
+}</code></pre>
+          </div>
+          <button class="up-btn up-btn-outline" data-copy="request-code">Copy request shape</button>
+        </section>
+        <section id="events" class="up-prose" data-filter-item>
+          <h2>An explicit contract.</h2>
+          <div class="up-table-wrap">
+            <table class="up-table">
+              <caption>
+                Sample event properties
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Property</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">type</th>
+                  <td>string</td>
+                  <td>The event name, such as project.created.</td>
+                </tr>
+                <tr>
+                  <th scope="row">data</th>
+                  <td>object</td>
+                  <td>The event payload your application defines.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="up-btn up-btn-primary up-mt-4" data-api-demo>Render local response</button>
+          <pre id="api-output" class="up-code" aria-live="polite">
+No request has been sent. Use the button to render an example response.</pre>
+        </section>
+        <section id="errors" class="up-prose" data-filter-item>
+          <h2>Failure is part of the interface.</h2>
+          <details class="up-accordion">
+            <summary>400 / Invalid event</summary>
+            <p>
+              Check the payload against the service's actual schema. Associate validation errors
+              with the relevant field.
+            </p>
+          </details>
+          <details class="up-accordion">
+            <summary>429 / Too many requests</summary>
+            <p>
+              Respect the server's retry guidance. Use bounded retries with backoff and retain an
+              idempotency key where supported.
+            </p>
+          </details>
+          <div class="up-alert up-alert-warning up-mt-4">
+            This is a design template, not a live service specification. Replace all endpoint and
+            behavior examples with your verified API contract.
+          </div>
+        </section>
+      </article>
+    </main>
+    <footer class="up-container up-py-8 up-cluster up-justify-between">
+      <strong>RELAY</strong>
+      <p>Built with Unpolished CSS. Sample content and local demo interactions.</p>
+      <a class="up-link" href="../../docs/index.html">Explore the framework</a>
+    </footer>
+    <p class="up-container up-p-4" role="status" id="example-status"></p>
+    <script type="module" src="../examples.js"></script>
+  </body>
+</html>

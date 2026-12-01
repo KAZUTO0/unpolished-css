@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "dist/javascript",
+    "rootDir": "src/javascript"
+  },
+  "include": ["src/javascript/**/*.ts"]
+}

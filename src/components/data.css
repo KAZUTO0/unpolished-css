@@ -1,0 +1,246 @@
+@layer components {
+  :where(.up-table-wrap) {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border: var(--up-border-width) solid var(--up-border);
+    background: var(--up-surface);
+  }
+
+  :where(.up-table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    background: var(--up-surface);
+    color: var(--up-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(.up-table caption) {
+    padding: var(--up-space-4);
+    text-align: start;
+    font-weight: var(--up-weight-bold);
+    caption-side: top;
+  }
+
+  :where(.up-table th, .up-table td) {
+    padding: var(--up-space-3) var(--up-space-4);
+    text-align: start;
+    border-block-end: 2px solid var(--up-border);
+    vertical-align: middle;
+  }
+
+  :where(.up-table th) {
+    background: var(--up-surface-alt);
+    font-weight: var(--up-weight-black);
+  }
+
+  :where(.up-table tbody tr:last-child td) {
+    border-block-end: 0;
+  }
+
+  :where(.up-table-striped tbody tr:nth-child(even)) {
+    background: var(--up-surface-alt);
+  }
+
+  :where(.up-table-hover tbody tr:hover) {
+    background: var(--up-primary);
+    color: var(--up-on-accent);
+  }
+
+  :where(.up-table tbody tr[aria-selected='true']) {
+    background: var(--up-secondary);
+    color: var(--up-on-accent);
+    outline: 2px solid var(--up-border);
+    outline-offset: -2px;
+  }
+
+  :where(.up-table.up-sm th, .up-table.up-sm td) {
+    padding: var(--up-space-2) var(--up-space-3);
+  }
+
+  :where(.up-table.up-lg th, .up-table.up-lg td) {
+    padding: var(--up-space-5) var(--up-space-6);
+  }
+
+  :where(.up-table-sort) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--up-space-2);
+    min-block-size: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: start;
+  }
+
+  :where(.up-list) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: var(--up-border-width) solid var(--up-border);
+    background: var(--up-surface);
+  }
+
+  :where(.up-list > li) {
+    padding: var(--up-space-4);
+  }
+
+  :where(.up-list > li + li) {
+    border-block-start: 2px solid var(--up-border);
+  }
+
+  :where(.up-description-list) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    margin: 0;
+  }
+
+  :where(.up-description-list dt, .up-description-list dd) {
+    padding: var(--up-space-3);
+    border-block-end: 1px solid var(--up-border);
+    margin: 0;
+  }
+
+  :where(.up-description-list dt) {
+    font-weight: var(--up-weight-bold);
+  }
+
+  :where(.up-timeline) {
+    list-style: none;
+    margin: 0;
+    padding-inline-start: var(--up-space-6);
+    border-inline-start: var(--up-border-width) solid var(--up-border);
+  }
+
+  :where(.up-timeline-item) {
+    position: relative;
+    padding-block-end: var(--up-space-8);
+  }
+
+  :where(.up-timeline-item:last-child) {
+    padding-block-end: 0;
+  }
+
+  :where(.up-timeline-item)::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--up-space-6) - 0.5rem - 1px);
+    inset-block-start: 0.25rem;
+    inline-size: 1rem;
+    block-size: 1rem;
+    background: var(--up-primary);
+    border: 2px solid var(--up-border);
+  }
+
+  :where(.up-timeline-time) {
+    color: var(--up-muted);
+    font-size: var(--up-text-sm);
+    font-family: var(--up-font-mono);
+  }
+
+  :where(.up-accordion, .up-collapsible) {
+    border: var(--up-border-width) solid var(--up-border);
+    background: var(--up-surface);
+    color: var(--up-text);
+  }
+
+  :where(.up-accordion + .up-accordion) {
+    margin-block-start: calc(-1 * var(--up-border-width));
+  }
+
+  :where(.up-accordion > summary, .up-collapsible > summary) {
+    min-block-size: 44px;
+    padding: var(--up-space-4);
+    font-weight: var(--up-weight-bold);
+    cursor: pointer;
+  }
+
+  :where(.up-accordion > summary)::marker,
+  :where(.up-collapsible > summary)::marker {
+    color: var(--up-text);
+  }
+
+  :where(.up-accordion[open] > summary, .up-collapsible[open] > summary) {
+    background: var(--up-primary);
+    color: var(--up-on-accent);
+    border-block-end: 2px solid var(--up-border);
+  }
+
+  :where(.up-accordion-body, .up-collapsible-body) {
+    padding: var(--up-space-4);
+  }
+
+  :where(.up-code) {
+    display: block;
+    max-inline-size: 100%;
+    padding: var(--up-space-5);
+    margin: 0;
+    overflow-x: auto;
+    background: var(--up-surface-alt);
+    color: var(--up-text);
+    border: var(--up-border-width) solid var(--up-border);
+    font-family: var(--up-font-mono);
+    font-size: var(--up-text-sm);
+    line-height: 1.7;
+    tab-size: 2;
+  }
+
+  :where(.up-code code) {
+    font: inherit;
+  }
+
+  :where(.up-code-header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--up-space-2) var(--up-space-4);
+    background: var(--up-neutral);
+    color: var(--up-on-accent);
+    border: var(--up-border-width) solid var(--up-border);
+    border-block-end: 0;
+    font-family: var(--up-font-mono);
+    font-size: var(--up-text-sm);
+  }
+
+  :where(.up-calendar) {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-block-start: 2px solid var(--up-border);
+    border-inline-start: 2px solid var(--up-border);
+  }
+
+  :where(.up-calendar > *) {
+    min-inline-size: 0;
+    min-block-size: 3rem;
+    padding: var(--up-space-2);
+    border-block-end: 2px solid var(--up-border);
+    border-inline-end: 2px solid var(--up-border);
+    background: var(--up-surface);
+    text-align: center;
+  }
+
+  :where(.up-calendar-heading) {
+    font-size: var(--up-text-sm);
+    font-weight: var(--up-weight-bold);
+    background: var(--up-surface-alt);
+  }
+
+  :where(.up-calendar [aria-current='date']) {
+    background: var(--up-primary);
+    color: var(--up-on-accent);
+    font-weight: var(--up-weight-black);
+  }
+
+  :where(.up-calendar button) {
+    color: var(--up-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  :where(.up-calendar [aria-selected='true']) {
+    box-shadow: inset 0 0 0 3px var(--up-border);
+  }
+}

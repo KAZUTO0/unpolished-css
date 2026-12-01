@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-up-theme="classic">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="An interactive dashboard template built with Unpolished CSS."
+    />
+    <title>Signal — analytics workspace</title>
+  </head>
+  <body class="up-root up-shell">
+    <a class="up-skip-link" href="#main">Skip to content</a>
+    <header class="up-navbar up-px-6">
+      <a class="up-brand" href="#main">SIGNAL</a>
+      <nav class="up-cluster" aria-label="Main navigation">
+        <a class="up-link" href="#overview">Overview</a><a class="up-link" href="#pages">Pages</a
+        ><a class="up-link" href="#notes">Notes</a
+        ><a class="up-link" href="../../docs/index.html#examples">All templates</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1" class="up-container up-section up-stack">
+      <div class="up-cluster up-justify-between">
+        <div>
+          <span class="up-eyebrow">Workspace / Sample analytics</span>
+          <h1 class="up-h2">The bigger picture.</h1>
+          <p>Understand where attention turns into action.</p>
+        </div>
+        <div class="up-cluster">
+          <label class="up-label" for="period">Period</label
+          ><select class="up-select" id="period">
+            <option value="week">Last 7 days</option>
+            <option value="month">Last 30 days</option>
+            <option value="quarter">Last 90 days</option></select
+          ><button class="up-btn up-btn-outline" data-export-csv>Export table</button>
+        </div>
+      </div>
+      <div id="overview" class="up-grid up-md-grid-3 up-my-6">
+        <article class="up-card up-stat">
+          <span class="up-stat-label">Visitors</span
+          ><strong class="up-stat-value" id="metric-visitors">12,840</strong>
+          <p>+12.4% from previous period</p>
+        </article>
+        <article class="up-card up-stat">
+          <span class="up-stat-label">Conversions</span
+          ><strong class="up-stat-value" id="metric-conversions">842</strong>
+          <p>+8.1% from previous period</p>
+        </article>
+        <article class="up-card up-stat">
+          <span class="up-stat-label">Conversion rate</span
+          ><strong class="up-stat-value" id="metric-rate">6.6%</strong>
+          <p>+0.7 percentage points</p>
+        </article>
+      </div>
+      <section class="up-card">
+        <div class="up-card-header up-cluster up-justify-between">
+          <h2 class="up-h3">Traffic over time</h2>
+          <span class="up-badge">Illustrative dataset</span>
+        </div>
+        <div class="up-card-body">
+          <svg viewBox="0 0 760 280" role="img" aria-labelledby="chart-title chart-description">
+            <title id="chart-title">Visits across seven intervals</title>
+            <desc id="chart-description">120, 180, 140, 220, 260, 190 and 300 visits.</desc>
+            <path d="M30 20V240H740" fill="none" stroke="currentColor" stroke-width="2" />
+            <rect
+              data-chart-bar
+              x="60"
+              y="180"
+              width="54"
+              height="60"
+              fill="var(--up-primary)"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <text x="87" y="265" text-anchor="middle" fill="currentColor" font-size="14">1</text>
+            <rect
+              data-chart-bar
+              x="156"
+              y="150"
+              width="54"
+              height="90"
+              fill="var(--up-primary)"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <text x="183" y="265" text-anchor="middle" fill="currentColor" font-size="14">2</text>
+            <rect
+              data-chart-bar
+              x="252"
+              y="170"
+              width="54"
+              height="70"
+              fill="var(--up-primary)"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <text x="279" y="265" text-anchor="middle" fill="currentColor" font-size="14">3</text>
+            <rect
+              data-chart-bar
+              x="348"
+              y="130"
+              width="54"
+              height="110"
+              fill="var(--up-primary)"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <text x="375" y="265" text-anchor="middle" fill="currentColor" font-size="14">4</text>
+            <rect
+              data-chart-bar
+              x="444"
+              y="110"
+              width="54"
+              height="130"
+              fill="var(--up-primary)"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <text x="471" y="265" text-anchor="middle" fill="currentColor" font-size="14">5</text>
+            <rect
+              data-chart-bar
+              x="540"
+              y="145"
+              width="54"
+              height="95"
+              fill="var(--up-primary)"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <text x="567" y="265" text-anchor="middle" fill="currentColor" font-size="14">6</text>
+            <rect
+              data-chart-bar
+              x="636"
+              y="90"
+              width="54"
+              height="150"
+              fill="var(--up-primary)"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <text x="663" y="265" text-anchor="middle" fill="currentColor" font-size="14">7</text>
+          </svg>
+        </div>
+      </section>
+      <section id="pages" class="up-card up-mt-6">
+        <div class="up-card-header">
+          <h2 class="up-h3">Top pages</h2>
+          <p>Sort the sample table or export it as CSV.</p>
+        </div>
+        <div class="up-table-wrap">
+          <table class="up-table" id="analytics-table">
+            <caption class="up-sr-only">
+              Sample page analytics
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Page</th>
+                <th scope="col" aria-sort="descending">
+                  <button class="up-btn up-btn-ghost up-btn-sm" data-sort-views>Views</button>
+                </th>
+                <th scope="col">Conversions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">/</th>
+                <td>6,240</td>
+                <td>412</td>
+              </tr>
+              <tr>
+                <th scope="row">/product</th>
+                <td>3,120</td>
+                <td>220</td>
+              </tr>
+              <tr>
+                <th scope="row">/pricing</th>
+                <td>2,430</td>
+                <td>184</td>
+              </tr>
+              <tr>
+                <th scope="row">/journal</th>
+                <td>1,050</td>
+                <td>26</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="notes" class="up-alert up-alert-info up-mt-6">
+        <div>
+          <strong>Know what the numbers mean.</strong>
+          <p>
+            All metrics are sample data. Period selection changes the headline dataset and chart;
+            the export contains the displayed page table. Connect a real analytics source before
+            using this template for reporting.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="up-container up-py-8 up-cluster up-justify-between">
+      <strong>SIGNAL</strong>
+      <p>Built with Unpolished CSS. Sample content and local demo interactions.</p>
+      <a class="up-link" href="../../docs/index.html">Explore the framework</a>
+    </footer>
+    <p class="up-container up-p-4" role="status" id="example-status"></p>
+    <script type="module" src="../examples.js"></script>
+  </body>
+</html>

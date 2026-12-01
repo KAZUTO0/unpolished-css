@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unpolished CSS interaction test fixtures</title>
+    <link rel="stylesheet" href="../../src/index.css" />
+  </head>
+  <body class="up-root">
+    <main class="up-container up-stack up-p-6" id="fixture">
+      <h1 class="up-h1">Interaction fixtures</h1>
+      <section class="up-stack" aria-labelledby="dialog-heading">
+        <h2 id="dialog-heading">Dialog</h2>
+        <button class="up-btn" id="dialog-trigger" data-up-open="settings-dialog">
+          Edit settings
+        </button>
+        <button
+          class="up-btn"
+          id="disabled-trigger"
+          data-up-open="settings-dialog"
+          aria-disabled="true"
+        >
+          Disabled dialog trigger
+        </button>
+        <dialog class="up-dialog" id="settings-dialog" aria-labelledby="settings-title">
+          <form method="dialog" class="up-stack">
+            <h3 id="settings-title">Settings</h3>
+            <label class="up-label" for="name">Name</label>
+            <input class="up-input" id="name" autofocus />
+            <button class="up-btn" value="save">Save</button>
+            <button class="up-btn" type="button" data-up-close="cancel">Cancel</button>
+          </form>
+        </dialog>
+      </section>
+      <section class="up-stack" data-up-tabs aria-label="Project tabs">
+        <h2>Tabs</h2>
+        <div class="up-tabs" role="tablist" aria-label="Project sections">
+          <button
+            class="up-tab"
+            role="tab"
+            id="tab-overview"
+            aria-controls="panel-overview"
+            aria-selected="true"
+          >
+            Overview
+          </button>
+          <button
+            class="up-tab"
+            role="tab"
+            id="tab-disabled"
+            aria-controls="panel-disabled"
+            disabled
+          >
+            Unavailable
+          </button>
+          <button class="up-tab" role="tab" id="tab-details" aria-controls="panel-details">
+            Details
+          </button>
+        </div>
+        <div class="up-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+          Overview content
+        </div>
+        <div class="up-panel" id="panel-disabled" role="tabpanel" aria-labelledby="tab-disabled">
+          Unavailable content
+        </div>
+        <div class="up-panel" id="panel-details" role="tabpanel" aria-labelledby="tab-details">
+          Details content
+        </div>
+      </section>
+      <section class="up-stack" aria-labelledby="menu-heading">
+        <h2 id="menu-heading">Menu</h2>
+        <div data-up-menu class="up-dropdown">
+          <button class="up-btn" data-up-menu-trigger>Project actions</button>
+          <div class="up-menu" role="menu" aria-label="Project actions" hidden>
+            <button class="up-menu-item" role="menuitem" data-value="archive">Archive</button>
+            <button class="up-menu-item" role="menuitem" disabled>Delete unavailable</button>
+            <button class="up-menu-item" role="menuitem" data-value="rename">Rename</button>
+          </div>
+        </div>
+        <p role="status" id="menu-result"></p>
+      </section>
+      <section class="up-stack" aria-labelledby="combo-heading">
+        <h2 id="combo-heading">Combobox</h2>
+        <div class="up-combobox" data-up-combobox>
+          <label class="up-label" for="city">City</label>
+          <input class="up-input" id="city" role="combobox" autocomplete="off" />
+          <input type="hidden" data-up-combobox-value name="city-value" />
+          <div class="up-listbox" role="listbox" aria-label="Cities" hidden>
+            <div class="up-option" role="option" data-value="ldn">London</div>
+            <div class="up-option" role="option" data-value="lis">Lisbon</div>
+            <div class="up-option" role="option" data-value="par" aria-disabled="true">
+              Paris unavailable
+            </div>
+          </div>
+          <p data-up-combobox-empty hidden>No matching cities</p>
+        </div>
+      </section>
+      <section
+        class="up-carousel up-stack"
+        data-up-carousel
+        data-up-loop="false"
+        aria-label="Featured stories"
+      >
+        <h2>Carousel</h2>
+        <article class="up-card" data-up-slide>First story</article>
+        <article class="up-card" data-up-slide>Second story</article>
+        <article class="up-card" data-up-slide>Third story</article>
+        <div class="up-cluster">
+          <button class="up-btn" data-up-prev>Previous story</button>
+          <span data-up-carousel-status></span>
+          <button class="up-btn" data-up-next>Next story</button>
+        </div>
+      </section>
+      <section aria-labelledby="resize-heading">
+        <h2 id="resize-heading">Resizable panels</h2>
+        <div class="up-resizable" data-up-resizable data-up-min="25" data-up-max="75">
+          <div class="up-panel" data-up-panel>First pane</div>
+          <div class="up-resize-handle" data-up-resize-handle aria-label="Resize first pane"></div>
+          <div class="up-panel">Second pane</div>
+        </div>
+      </section>
+      <fieldset class="up-fieldset">
+        <legend>One-time code</legend>
+        <div class="up-otp" data-up-otp>
+          <input
+            class="up-input"
+            aria-label="Digit 1"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+          />
+          <input class="up-input" aria-label="Digit 2" inputmode="numeric" />
+          <input class="up-input" aria-label="Digit 3" inputmode="numeric" />
+          <input class="up-input" aria-label="Digit 4" inputmode="numeric" />
+          <input type="hidden" name="code" />
+        </div>
+      </fieldset>
+      <section class="up-stack" aria-labelledby="tooltip-heading">
+        <h2 id="tooltip-heading">Tooltip</h2>
+        <span class="up-tooltip-wrap">
+          <button class="up-btn" data-up-tooltip="save-tooltip">Save information</button>
+          <span class="up-tooltip" id="save-tooltip" role="tooltip" hidden
+            >Save creates a local draft.</span
+          >
+        </span>
+      </section>
+      <section class="up-stack" aria-labelledby="command-heading">
+        <h2 id="command-heading">Command palette</h2>
+        <button class="up-btn" data-up-open="commands">Search commands</button>
+        <dialog class="up-dialog" id="commands" data-up-command aria-labelledby="command-title">
+          <h3 id="command-title">Commands</h3>
+          <label class="up-label" for="command-search">Find an action</label>
+          <input class="up-input" id="command-search" data-up-command-search autofocus />
+          <button class="up-btn" data-up-command-item data-up-close="project">New project</button>
+          <button class="up-btn" data-up-command-item data-up-close="account">
+            Account settings
+          </button>
+          <p data-up-command-empty hidden>No matching actions</p>
+          <button class="up-btn" data-up-close>Close commands</button>
+        </dialog>
+      </section>
+      <button class="up-btn" id="notify">Show notification</button>
+      <button class="up-btn" id="dispose">Dispose interactions</button>
+      <button class="up-btn" id="outside">Outside focus target</button>
+    </main>
+    <script type="module">
+      import { enhance, toast } from '../../src/javascript/index.ts';
+      const dispose = enhance(document.getElementById('fixture'));
+      document.getElementById('dispose').addEventListener('click', dispose);
+      document
+        .getElementById('notify')
+        .addEventListener('click', () =>
+          toast('Project saved locally', { duration: 0, tone: 'success' }),
+        );
+      document.querySelector('[data-up-menu]').addEventListener('up:menuselect', (event) => {
+        document.getElementById('menu-result').textContent = `Selected: ${event.detail.value}`;
+      });
+      document.documentElement.dataset.ready = 'true';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+@layer components {
+  @keyframes up-fade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes up-slide {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes up-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes up-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-0.4rem);
+    }
+  }
+
+  @keyframes up-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    25%,
+    75% {
+      transform: translateX(-0.25rem);
+    }
+
+    50% {
+      transform: translateX(0.25rem);
+    }
+  }
+
+  @keyframes up-press {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    50% {
+      transform: translate(3px, 3px);
+    }
+  }
+
+  :where(.up-animate-fade) {
+    animation: up-fade calc(var(--up-duration-normal) * var(--up-motion-speed)) var(--up-ease) both;
+  }
+
+  :where(.up-animate-slide) {
+    animation: up-slide calc(var(--up-duration-slow) * var(--up-motion-speed)) var(--up-ease) both;
+  }
+
+  :where(.up-animate-pop) {
+    animation: up-pop calc(var(--up-duration-normal) * var(--up-motion-speed)) var(--up-ease) both;
+  }
+
+  :where(.up-animate-bounce) {
+    animation: up-bounce calc(var(--up-duration-slow) * var(--up-motion-speed)) var(--up-ease) 2;
+  }
+
+  :where(.up-animate-shake) {
+    animation: up-shake calc(var(--up-duration-slow) * var(--up-motion-speed)) var(--up-ease);
+  }
+
+  :where(.up-animate-press) {
+    animation: up-press calc(var(--up-duration-normal) * var(--up-motion-speed)) var(--up-ease);
+  }
+
+  :where(.up-hover-lift) {
+    transition: transform calc(var(--up-duration-fast) * var(--up-motion-speed)) var(--up-ease);
+  }
+
+  :where(.up-hover-lift:hover) {
+    transform: translateY(-3px);
+  }
+
+  :where(.up-accordion[open] > .up-accordion-body) {
+    animation: up-slide calc(var(--up-duration-normal) * var(--up-motion-speed)) var(--up-ease);
+  }
+}

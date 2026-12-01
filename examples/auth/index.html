@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-up-theme="pastel">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="An interactive auth template built with Unpolished CSS." />
+    <title>Fieldnotes — sign in preview</title>
+  </head>
+  <body class="up-root up-shell">
+    <a class="up-skip-link" href="#main">Skip to content</a>
+    <header class="up-navbar up-px-6">
+      <a class="up-brand" href="#main">fieldnotes</a>
+      <nav class="up-cluster" aria-label="Main navigation">
+        <a class="up-link" href="#signin">Sign in</a><a class="up-link" href="#help">Need help?</a
+        ><a class="up-link" href="../../docs/index.html#examples">All templates</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1" class="up-container up-section">
+      <div class="up-split">
+        <section class="up-stack">
+          <span class="up-eyebrow">A quiet place for a bright idea.</span>
+          <h1>Something good<br />starts here.</h1>
+          <p class="up-lead">
+            Collect your thinking. Make a little progress. Come back when you're ready.
+          </p>
+          <blockquote class="up-blockquote">
+            “A notebook is a place to leave a thought so you can find the next one.”
+          </blockquote>
+          <span class="up-badge">Frontend authentication template</span>
+        </section>
+        <section id="signin" class="up-card up-shadow-lg">
+          <div class="up-card-body up-stack">
+            <h2>Welcome back.</h2>
+            <p>Try the validation flow with sample details.</p>
+            <form
+              class="up-stack"
+              data-local-form="Form validated. This frontend demo did not sign you in or send your credentials."
+            >
+              <label class="up-label" for="auth-email">Email address</label
+              ><input
+                class="up-input"
+                id="auth-email"
+                type="email"
+                autocomplete="username"
+                required
+              /><label class="up-label" for="auth-password">Password</label
+              ><input
+                class="up-input"
+                id="auth-password"
+                type="password"
+                autocomplete="current-password"
+                minlength="12"
+                aria-describedby="password-note"
+                required
+              /><small id="password-note"
+                >Use a sample password with at least 12 characters. Do not enter a real
+                password.</small
+              ><label class="up-check"
+                ><input class="up-checkbox" type="checkbox" /> Remember this preference (demo
+                only)</label
+              ><button class="up-btn up-btn-primary">Preview sign in</button>
+              <p role="status"></p>
+            </form>
+            <details class="up-accordion" id="help">
+              <summary>Forgot your password?</summary>
+              <p>
+                In production, connect a secure account recovery service. This preview validates an
+                email format without sending a recovery message.
+              </p>
+              <form
+                class="up-stack"
+                data-local-form="Email format validated. No recovery message was sent."
+              >
+                <label class="up-label" for="recovery-email">Email address</label
+                ><input
+                  class="up-input"
+                  id="recovery-email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required
+                /><button class="up-btn up-btn-primary">Preview recovery</button>
+                <p class="up-text-sm">Demo form. Nothing is sent to a server.</p>
+                <p role="status"></p>
+              </form>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="up-container up-py-8 up-cluster up-justify-between">
+      <strong>fieldnotes</strong>
+      <p>Built with Unpolished CSS. Sample content and local demo interactions.</p>
+      <a class="up-link" href="../../docs/index.html">Explore the framework</a>
+    </footer>
+    <p class="up-container up-p-4" role="status" id="example-status"></p>
+    <script type="module" src="../examples.js"></script>
+  </body>
+</html>
