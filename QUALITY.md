@@ -42,16 +42,18 @@ Actual generated minified bytes include source-map annotations. Compression uses
 
 | Artifact                  | Minified bytes | Gzip bytes | Brotli bytes | Gzip budget |
 | ------------------------- | -------------: | ---------: | -----------: | ----------: |
-| `dist/core.min.css`       |         15,788 |      3,746 |        3,244 |      20,480 |
-| `dist/unpolished.min.css` |         79,014 |     12,951 |       10,300 |      51,200 |
+| `dist/core.min.css`       |         15,824 |      3,748 |        3,242 |      20,480 |
+| `dist/unpolished.min.css` |         79,050 |     12,953 |       10,274 |      51,200 |
 
 Both budgets pass. Core includes tokens, scoped reset, typography, layouts, themes and accessibility. JavaScript is optional and separate. Reproduce with `npm run build && npm run size`; measurements are saved to `dist/sizes.json`.
 
-## Remaining verification
+## Cross-browser verification
 
-Automated browser launches are restricted in this environment: Chromium fails macOS process registration; Firefox and WebKit previously aborted before connection. Those failures are not passing browser results. No visual baselines have been approved. The validation workflow runs functional browser tests while ignoring visual snapshots until reviewed baselines exist.
+[GitHub Actions](https://github.com/KAZUTO0/unpolished-css/actions/workflows/ci.yml) records the current build, test and deployment result. The workflow runs 185 browser cases across Chromium, Firefox, WebKit and mobile Chrome/Safari emulations, including 155 functional/accessibility/layout checks and 30 theme screenshot smoke checks. Snapshot comparisons remain disabled until visual baselines receive human review. Deployment requires the quality job to succeed.
 
-Run the complete Playwright matrix on a supported host, review visual baselines, and perform VoiceOver/NVDA, 200%/400% zoom, RTL, forced-colors, reduced-motion and real-device checks before relying on this framework for a production application. Targeted Chrome verification does not replace those checks.
+The first remote run exposed undersized sidebar controls, inaccessible scrolling code samples and imprecise control labels; these were corrected. Subsequent testing identified an intrinsic grid-width issue in mobile Safari, addressed by explicitly constraining the page shell column. Refer to the linked workflow for the current result rather than treating an earlier local run as cross-browser evidence.
+
+Physical-device, VoiceOver/NVDA, 200%/400% zoom and manual forced-colors reviews remain open. Browser automation and targeted Chrome inspection do not replace those checks.
 
 ## Distribution and privacy
 
