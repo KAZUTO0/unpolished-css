@@ -70,9 +70,14 @@ for (const example of examples)
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(result.violations).toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
-      true,
-    );
+    const overflow = await page.evaluate(() => ({
+      viewport: innerWidth,
+      page: document.documentElement.scrollWidth,
+      elements: Array.from(document.querySelectorAll('body *'))
+        .filter((element) => element.getBoundingClientRect().right > innerWidth + 1)
+        .map((element) => ({ tag: element.tagName, id: element.id, className: element.className })),
+    }));
+    expect(overflow.page, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.viewport + 1);
   });
 test('shopping cart adds, totals and removes an item', async ({ page }) => {
   await page.goto('/examples/storefront/index.html');

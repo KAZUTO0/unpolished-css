@@ -82,6 +82,7 @@
   :where(.up-shell) {
     min-block-size: 100svh;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
   }
 
