@@ -5,7 +5,7 @@
 - Run the complete browser matrix and review visual baselines on a supported host.
 - Complete VoiceOver and NVDA task testing and record findings.
 - Review high zoom, forced colors, reduced motion, RTL and real mobile devices.
-- Keep local builds, downloads and archive installation reproducible.
+- Keep local builds, hosted downloads, registry and archive installation reproducible.
 
 ## Scoped improvements
 
@@ -18,4 +18,4 @@
 
 Extend table sorting/filtering patterns without imposing application state management. Add locale-aware date and calendar recipes, richer token tooling and contrast-assisted theme editing. Evaluate smaller component bundles when measurements justify the extra build complexity.
 
-This edition stays local. No dates are promised for unimplemented work.
+No dates are promised for unimplemented work.

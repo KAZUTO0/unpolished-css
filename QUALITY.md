@@ -1,6 +1,6 @@
 # Verification report — 2 December 2026
 
-Unpolished CSS 0.1.0 is a local edition. The framework, documentation, theme editor and eight examples run on this machine. No hosting integration or deployment workflow is included. The package is private and remains installable from its local archive.
+Unpolished CSS 0.1.0 includes the framework, documentation, theme editor and eight examples. This report records checks completed against the local source and package archive. Public distribution targets npm and GitHub Pages; release and deployment status are verified separately from these test results.
 
 ## Automated verification
 
@@ -53,8 +53,8 @@ Automated browser launches are restricted in this environment: Chromium fails ma
 
 Run the complete Playwright matrix on a supported host, review visual baselines, and perform VoiceOver/NVDA, 200%/400% zoom, RTL, forced-colors, reduced-motion and real-device checks before relying on this framework for a production application. Targeted Chrome verification does not replace those checks.
 
-## Local distribution and privacy
+## Distribution and privacy
 
-The local source, generated build and distribution archives are checked for unwanted branding and hosting references. Repository history and third-party development dependencies are outside the shipped-source scan. No external fonts, script services, tracking, runtime API calls, payment processing or email delivery are included. Example accounts, orders and analytics remain local demonstrations.
+The source, generated build and distribution archives are checked for unwanted branding and obsolete hosting references. Repository history and third-party development dependencies are outside the shipped-source scan. No external fonts, script services, tracking, runtime API calls, payment processing or email delivery are included. Example accounts, orders and analytics remain local demonstrations.
 
-Start with `npm ci && npm start`; open `http://127.0.0.1:4173/docs/`. The server binds to loopback only. The package has no registry publication or deployment command.
+Start with `npm ci && npm start`; open `http://127.0.0.1:4173/docs/`. The server binds to loopback only. The same source builds the npm archive and static GitHub Pages documentation; the library itself has no runtime service dependency.

@@ -440,6 +440,13 @@ kbd {
   display: none;
 }
 
+.docs-sidebar .sidebar-group > summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: 0.65rem;
+  cursor: pointer;
+}
+
 .sidebar-group {
   margin-block-end: 1.6rem;
 }

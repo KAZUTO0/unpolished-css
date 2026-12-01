@@ -24,8 +24,8 @@ Avoid two controllers for the same element, including framework state plus enhan
 
 Examples demonstrate local front-end behavior. Shopping carts, saved articles and preferences use browser memory or localStorage where indicated. Authentication and subscription forms validate and give local feedback; they do not claim to create accounts, charge money or send email. Production services must supply those boundaries.
 
-## Local distribution
+## Distribution and local development
 
-This checkout is a standalone local project. `npm start` builds the CSS package and documentation, then serves the documentation and examples on loopback. `npm run dev` starts the source development server, and `npm run preview` serves the production build. No hosted service is required.
+The source builds both an npm package and static documentation. `npm start` builds the CSS package and documentation, then serves the documentation and examples on loopback. `npm run dev` starts the source development server, and `npm run preview` serves the production build. No hosted service is required.
 
-The package is marked private to prevent accidental registry publication. `npm pack` still produces an installable local archive. CI validates changes but has no publishing or deployment workflow. CSS and optional interactions have no runtime network dependency.
+The package exposes built CSS, optional ESM interactions, declarations and token metadata. `npm pack` produces the same installable archive used for package validation. GitHub Pages serves the static `build` output; the deployed site requires no application server. CI validates changes before deployment. CSS and optional interactions have no runtime network dependency.

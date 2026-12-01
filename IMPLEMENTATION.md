@@ -3,7 +3,7 @@
 ## Architecture decided before implementation
 
 - Package: `unpolished-css`; display name: **Unpolished CSS**; prefix: `up-`; custom properties: `--up-*`; theme attribute: `data-up-theme`.
-- Local package version: `0.1.0`. The package is private and distributed as an installable archive.
+- Package version: `0.1.0`. Distribution supports npm installation, a local archive and static documentation on GitHub Pages.
 - CSS cascade order: `reset, tokens, base, layouts, components, utilities, overrides`. Resets and base styles are scoped to `.up-root` (or opt-in component classes), so importing a component does not restyle unrelated applications.
 - Three token layers: primitives → semantic roles → component overrides. Six attribute themes: classic, pastel, mono, contrast, dark, terminal. Default system fonts; no network assets.
 - Standalone component bundles include foundation tokens and accessibility rules. An additional foundation-only entry supports selective source imports. Duplication across independent component bundles is an explicit convenience tradeoff.

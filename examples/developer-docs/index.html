@@ -50,7 +50,7 @@
             Keep secrets on your server, validate input and design retries to be safe.
           </p>
           <div class="up-code">
-            <pre id="request-code"><code>POST /v1/events
+            <pre id="request-code" tabindex="0" aria-label="Request example"><code>POST /v1/events
 Content-Type: application/json
 
 {
@@ -89,7 +89,13 @@ Content-Type: application/json
             </table>
           </div>
           <button class="up-btn up-btn-primary up-mt-4" data-api-demo>Render local response</button>
-          <pre id="api-output" class="up-code" aria-live="polite">
+          <pre
+            id="api-output"
+            class="up-code"
+            tabindex="0"
+            aria-label="API response"
+            aria-live="polite"
+          >
 No request has been sent. Use the button to render an example response.</pre>
         </section>
         <section id="errors" class="up-prose" data-filter-item>

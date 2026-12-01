@@ -1,6 +1,6 @@
 # Core package architecture
 
-The locally installable package is assembled from the repository root. `src/foundation.css` contains the scoped reset, token scales, typography, layout primitives, themes and accessibility defaults. `src/index.css` adds all component families, animation classes and utilities.
+The npm package is assembled from the repository root. `src/foundation.css` contains the scoped reset, token scales, typography, layout primitives, themes and accessibility defaults. `src/index.css` adds all component families, animation classes and utilities.
 
 Import `unpolished-css` for the full bundle, or `unpolished-css/core` plus selected component exports such as `unpolished-css/components/buttons`. Standalone component bundles include foundation rules intentionally: a button import works without a separate reset or theme import. Consumers importing several standalone bundles should let their CSS bundler deduplicate common declarations, or choose the complete stylesheet.
 

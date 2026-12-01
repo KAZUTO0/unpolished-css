@@ -4,7 +4,9 @@
 
 Unpolished CSS is a framework-agnostic neo-brutalist interface library: paper and ink, crisp borders, hard shadows, expressive type and accessible interaction patterns. Static components need no JavaScript. Themes are CSS variables; the optional TypeScript enhancement layer is dependency-free.
 
-**Local edition.** This project runs entirely on your machine. It has no hosting integration, remote deployment configuration, external font request or mandatory runtime service. The package is marked private to prevent accidental registry publication. Read [QUALITY.md](QUALITY.md) for the latest verification evidence.
+[Documentation](https://kazuto0.github.io/unpolished-css/) · [Source](https://github.com/KAZUTO0/unpolished-css)
+
+The library has no mandatory runtime service, external fonts or tracking. Install the CSS package in your application, explore the hosted documentation, or build everything locally. Read [QUALITY.md](QUALITY.md) for verified behavior and remaining accessibility checks.
 
 ## Run locally
 
@@ -19,11 +21,15 @@ Open **http://127.0.0.1:4173/docs/**. The start command prepares the library, do
 
 For subsequent development, use `npm run dev`. To inspect the production build, run `npm run build:docs && npm run preview`, then open **http://127.0.0.1:4174/docs/**. Stop either server with Ctrl+C.
 
-## Install the local package
+## Install
 
 ```sh
-npm pack
-# In your application, using the path to the generated archive:
+npm install unpolished-css
+```
+
+To install a local build instead, run `npm pack` in this repository and install the resulting archive in your application:
+
+```sh
 npm install /path/to/unpolished-css-0.1.0.tgz
 ```
 
@@ -122,7 +128,7 @@ Framework lifecycles own DOM mounting. Do not use enhancement and a framework's 
 
 ## CLI
 
-After installing the local archive:
+After installing the package:
 
 ```sh
 npx unpolished-css init --dir ./my-interface
@@ -148,7 +154,7 @@ The framework targets WCAG 2.2 AA patterns. It does not confer compliance on an 
 
 ## Repository
 
-`src` contains the library; `docs` the documentation app; `playground` the theme editor; `examples` eight distinct interfaces; `packages/cli` the CLI; `tests` the automated checks. `dist` is generated package output and `build` is the local production-preview output. [IMPLEMENTATION.md](IMPLEMENTATION.md) records decisions and phase evidence.
+`src` contains the library; `docs` the documentation app; `playground` the theme editor; `examples` eight distinct interfaces; `packages/cli` the CLI; `tests` the automated checks. `dist` is generated package output and `build` is the static documentation output used for preview and GitHub Pages. [IMPLEMENTATION.md](IMPLEMENTATION.md) records decisions and phase evidence.
 
 [Contribute](CONTRIBUTING.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 

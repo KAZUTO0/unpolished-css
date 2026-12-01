@@ -77,7 +77,7 @@ for (const example of examples)
 test('shopping cart adds, totals and removes an item', async ({ page }) => {
   await page.goto('/examples/storefront/index.html');
   await page.getByRole('button', { name: 'Add grid notebook', exact: true }).click();
-  await page.getByRole('button', { name: 'Cart (1)', exact: true }).click();
+  await page.getByRole('button', { name: /^Cart\s*\(\s*1\s*\)$/ }).click();
   await expect(page.locator('#cart-total')).toHaveText('$18');
   await page.getByRole('button', { name: 'Remove Grid notebook', exact: true }).click();
   await expect(page.locator('#cart-total')).toHaveText('$0');
