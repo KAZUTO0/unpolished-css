@@ -202,6 +202,7 @@ export function mountOTP(root: EnhancementRoot, cleanups: Dispose[]): void {
     const alphanumeric = group.dataset.upOtpMode === 'alphanumeric';
     const normalize = (value: string) =>
       value.replace(alphanumeric ? /[^a-z0-9]/gi : /\D/g, '').toUpperCase();
+    const unavailable = (input: HTMLInputElement) => disabled(input) || input.readOnly;
     function announce(): void {
       const value = inputs.map((input) => input.value).join('');
       if (valueInput) valueInput.value = value;
@@ -214,7 +215,7 @@ export function mountOTP(root: EnhancementRoot, cleanups: Dispose[]): void {
       const chars = [...normalize(text)].slice(0, inputs.length - index);
       chars.forEach((char, offset) => {
         const input = inputs[index + offset];
-        if (input && !disabled(input)) input.value = char;
+        if (input && !unavailable(input)) input.value = char;
       });
       const next = inputs[Math.min(inputs.length - 1, index + chars.length)];
       if (chars.length) {
@@ -228,7 +229,7 @@ export function mountOTP(root: EnhancementRoot, cleanups: Dispose[]): void {
         input,
         'input',
         () => {
-          if (disabled(input)) return;
+          if (unavailable(input)) return;
           const text = normalize(input.value);
           input.value = text.slice(0, 1);
           if (text) fill(index, text);
@@ -240,7 +241,7 @@ export function mountOTP(root: EnhancementRoot, cleanups: Dispose[]): void {
         input,
         'paste',
         (event) => {
-          if (disabled(input)) return;
+          if (unavailable(input)) return;
           const text = (event as ClipboardEvent).clipboardData?.getData('text');
           if (text) {
             event.preventDefault();
@@ -254,14 +255,14 @@ export function mountOTP(root: EnhancementRoot, cleanups: Dispose[]): void {
         'keydown',
         (event) => {
           const key = (event as KeyboardEvent).key;
-          if (key === 'Backspace' && !input.value && index > 0) {
-            event.preventDefault();
+          if (key === 'Backspace' && !unavailable(input) && !input.value && index > 0) {
             const previous = inputs[index - 1];
-            if (previous && !disabled(previous)) {
+            if (previous && !unavailable(previous)) {
+              event.preventDefault();
               previous.value = '';
               previous.focus();
+              announce();
             }
-            announce();
           }
           const rtl = input.ownerDocument.defaultView?.getComputedStyle(group).direction === 'rtl';
           const previousKey = rtl ? 'ArrowRight' : 'ArrowLeft';

@@ -494,6 +494,66 @@ describe('advanced controls', () => {
     expect(inputs[1]!.value).toBe('');
   });
 
+  it.each(['input', 'paste'])('ignores OTP %s from a readonly field', (type) => {
+    setup(`<div data-up-otp><input id="first" value="1"><input value="2"><input value="3">
+    <input type="hidden" name="code" value="123"></div>`);
+    const input = query<HTMLInputElement>('#first');
+    input.readOnly = true;
+    input.focus();
+    const change = vi.fn();
+    query('[data-up-otp]').addEventListener('up:otpchange', change);
+    const event = new Event(type, { bubbles: true, cancelable: true });
+    if (type === 'paste')
+      Object.defineProperty(event, 'clipboardData', { value: { getData: () => '987' } });
+    input.dispatchEvent(event);
+    expect(Array.from(document.querySelectorAll('input'), (field) => field.value)).toEqual([
+      '1',
+      '2',
+      '3',
+      '123',
+    ]);
+    expect(event.defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(input);
+    expect(change).not.toHaveBeenCalled();
+  });
+
+  it.each(['input', 'paste'])('preserves readonly OTP destinations during %s', (type) => {
+    setup(`<div data-up-otp><input id="first"><input readonly value="9"><input>
+    <input type="hidden" name="code"></div>`);
+    const input = query<HTMLInputElement>('#first');
+    const event = new Event(type, { bubbles: true, cancelable: true });
+    if (type === 'paste')
+      Object.defineProperty(event, 'clipboardData', { value: { getData: () => '123' } });
+    else input.value = '123';
+    input.dispatchEvent(event);
+    expect(Array.from(document.querySelectorAll('input'), (field) => field.value)).toEqual([
+      '1',
+      '9',
+      '3',
+      '193',
+    ]);
+  });
+
+  it.each(['source', 'previous'])('does not backspace across a readonly OTP %s field', (field) => {
+    setup(`<div data-up-otp><input id="previous" value="9"><input id="source">
+    <input type="hidden" name="code" value="9"></div>`);
+    query<HTMLInputElement>('#' + field).readOnly = true;
+    const source = query<HTMLInputElement>('#source');
+    const previous = query<HTMLInputElement>('#previous');
+    const change = vi.fn();
+    query('[data-up-otp]').addEventListener('up:otpchange', change);
+    source.focus();
+    key(source, 'Backspace');
+    expect(previous.value).toBe('9');
+    expect(query<HTMLInputElement>('input[type="hidden"]').value).toBe('9');
+    expect(document.activeElement).toBe(source);
+    expect(change).not.toHaveBeenCalled();
+    key(source, 'ArrowLeft');
+    expect(document.activeElement).toBe(previous);
+    key(previous, 'ArrowRight');
+    expect(document.activeElement).toBe(source);
+  });
+
   it('shows descriptive tooltip on focus and dismisses it with Escape', () => {
     setup(`<button data-up-tooltip="tip" aria-describedby="existing">Help</button>
     <span id="existing">Existing description</span><span id="tip" role="tooltip">Extra information</span>`);

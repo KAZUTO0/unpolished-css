@@ -8,9 +8,9 @@ Unpolished CSS 0.1.0 includes the framework, documentation, theme editor and eig
 
 | Evidence                 | Actual result                                                                                                                     |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Unit and DOM integration | 331 passed in five files                                                                                                          |
+| Unit and DOM integration | 337 passed in five files                                                                                                          |
 | Semantic color checks    | 168 checks across six themes: normal-text pairs at least 4.5:1, focus and boundary pairs at least 3:1                             |
-| Interaction logic        | 38 checks covering keyboard navigation, dialog boundaries, teardown, disabled controls and shadow-root scope                      |
+| Interaction logic        | 44 checks covering keyboard navigation, dialog boundaries, teardown, disabled/readonly controls and shadow-root scope             |
 | Documentation            | 105 checks, including 70 component references, routes, demo states, JSX conversion and theme exports                              |
 | Structural accessibility | 79 axe scans across 70 component pages, the playground and eight examples; no violations in the enabled rules                     |
 | Examples                 | 14 checks including cart totals and focus after removal, sorting, filtering, saved articles and local form validation             |

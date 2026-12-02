@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Preserve readonly OTP digits during paste, autofill and Backspace navigation.
+- Update the locked development dependency `cross-spawn` to 7.1.2 to address GHSA-ghv9-86vm-4v8m.
+
 ## 0.1.0 — Release preparation, 2 December 2026
 
 - Prepared the package for npm distribution and static documentation for GitHub Pages.
